@@ -2,8 +2,8 @@
 Title: Mystery of Silver Mountain Light Class
 Author: Chris Oxlade & Judy Tatchell
 Translator: David Sarkies
-Version: 1.0
-Date: 9 March 2026
+Version: 1.1
+Date: 26 December 2026
 Source: https://archive.org/details/the-mystery-of-silver-mountain/mode/2up
 */
 
@@ -152,7 +152,7 @@ public class Light {
 	private boolean isLightStableDoor(Game game,int nounNumber,int roomNumber) {
 		return game.getItem(GameEntities.ITEM_MATCHES).getItemLocation() == GameEntities.ROOM_CARRYING &&
 				roomNumber == GameEntities.ROOM_STABLE &&
-				nounNumber == GameEntities.ITEM_LAMP;
+				nounNumber == GameEntities.ITEM_DOOR;
 	}
 	
     /**
@@ -219,4 +219,5 @@ public class Light {
 }
 
 /* 9 March 2026 - Created File
+ * 26 December 2026 - Fixed light door
  */

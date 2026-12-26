@@ -38,14 +38,24 @@
 
 Can't enter the passage to escape
 Add feed bread for the rats
-Added option for cask/s
-
+The game doesn't end when the goblin gets you
+have reeds singular or multiple
+have casks singular or multiple
+have rings singular or multiple
+should only open casks once
+Examine casks should reveal something (if not open)
+The maze isn't working
+Examine grargs in dining room
+Should display wine - look at book
+Should only burn door once
+Swing Axe only once (well bottom and oak door)
+Random number for rings not displaying when giving broach to hermit
 
 add javadocs to special items/exits
 
 
 
-
+EEWEEWNW
 
 
 
@@ -187,7 +197,7 @@ Rig
 	- Seeds
 
 
-Ring - Standard Response
+Ring - Standard ResponseWitn
 	 - Bell
 Say - Standard Response
 	- Magic Words
@@ -221,7 +231,7 @@ Take- Standard Response
 	- Pick?
 Throw - Standard Response
 
-	  - Item
+	  - ItemWitn
 Tie - Standard response
 
 
