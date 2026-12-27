@@ -2,8 +2,8 @@
 Title: Mystery of Silver Mountain Take Item Class
 Author: Chris Oxlade & Judy Tatchell
 Translator: David Sarkies
-Version: 1.16
-Date: 3 August 2026
+Version: 1.17
+Date: 27 December 2026
 Source: https://archive.org/details/the-mystery-of-silver-mountain/mode/2up
 */
 
@@ -69,6 +69,8 @@ public class Take {
 				result = takingCoin(game,player);
 			} else if (isItemCarriable(command.getNounNumber())) {
 				result = itemNotCarriable(game,player);
+			} else if (isBoarInNet(player.getRoom(),command.getNounNumber(),game)) {
+				result = boarInNet(game);
 			} else if (isItemNotTakeable(command.getNounNumber())) {
 				result = itemNotTakeable(game,player,command.getSplitTwoCommand()[1]);
 			} else if (isItemTaken(game,command.getNounNumber(),player.getRoom())) {
@@ -182,6 +184,31 @@ public class Take {
      */
 	private ActionResult horseShoeNailedOn(Game game, Player player) {
 		game.addMessage("It is firmly nailed on!", true, true);
+		return new ActionResult(game,player,true);
+	}
+	
+	/**
+	 * Returns true if player is taking the net when the boar is captured
+	 * 
+     * @param game the current game state
+ 	 * @param nounNumber the value of the noun entered
+	 * @param roomNumber the room the player is in
+	 * @return boolean
+	 */
+	private boolean isBoarInNet(int roomNumber, int nounNumber, Game game) {
+		return roomNumber == GameEntities.ROOM_COUNTRYSIDE && nounNumber == GameEntities.ITEM_NET &&
+				game.getItem(GameEntities.FLAG_OGBANS_BOAR).getItemFlag() == 1;
+	}
+	
+    /**
+     * Executes a response to taking a horseshoe when nailed on
+     *
+     * @param game the current game state
+     * @param player the player making the move
+     * @return an {@link ActionResult} describing the outcome
+     */
+	private ActionResult boarInNet(Game game) {
+		game.addMessage("The net is too heavy since it entagles a boar!", true, true);
 		return new ActionResult(game,player,true);
 	}
 	
@@ -482,4 +509,5 @@ public class Take {
  * 19 July 2026 - Started picking apples
  * 22 July 2026 - Updated take apple method so can only take apples from tree if carrying unless first
  * 3 August 2026 - Added ability to take coin
+ * 27 December 2026 - Added restriction to prevent taking net when boar is trapped
  */

@@ -247,6 +247,10 @@ public class CommandParser {
 			command = GameEntities.CASKS;
 		} else if (command.equals(GameEntities.RING)) {
 			command = GameEntities.RINGS;
+		} else if (command.equals(GameEntities.SACK)) {
+			command = GameEntities.SACKS;
+		} else if (command.equals(GameEntities.WATERWHEEL)) {
+			command = GameEntities.WHEEL;
 		}
 		
 		return command;
