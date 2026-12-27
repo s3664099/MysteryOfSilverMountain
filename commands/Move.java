@@ -2,8 +2,8 @@
 Title: Mystery of Silver Mountain Move Command
 Author: Chris Oxlade & Judy Tatchell
 Translator: David Sarkies
-Version: 1.7
-Date: 3 August 2026
+Version: 1.8
+Date: 26 December 2026
 Source: https://archive.org/details/the-mystery-of-silver-mountain/mode/2up
 */
 
@@ -337,7 +337,7 @@ public class Move {
 		
 		String mazeMove = player.getMazeMove();
 		String maze = game.getMaze(player.getMazeNumber());
-		
+				
 		if (direction == 1) {
 			mazeMove = mazeMove+"N";
 		} else if (direction == 2) {
@@ -349,7 +349,7 @@ public class Move {
 		}
 		
 		if (mazeMove.length()==9) {
-			mazeMove = mazeMove.substring(0,8);
+			mazeMove = mazeMove.substring(mazeMove.length()-8);
 		}
 		
 		if (mazeMove.equals(maze)) {
@@ -1160,4 +1160,5 @@ public class Move {
  * 8 July 2026 - Prevent movement in lake if sheet not attached
  * 13 July 2026 - Updated mave movement so can exit from first room
  * 3 August 2026 - Fixed problem where Grargs don't prevent you from leaving the banqueting hall
+ * 26 December 2026 - Fixed maze so last 8 characters are taken to enable player to escape
  */

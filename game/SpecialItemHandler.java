@@ -2,8 +2,8 @@
 Title: Mystery of Silver Mountain Special Item Handler Class
 Author: Chris Oxlade & Judy Tatchell
 Translator: David Sarkies
-Version: 1.9
-Date: 18 July 2026
+Version: 1.10
+Date: 26 December 2026
 Source: https://archive.org/details/the-mystery-of-silver-mountain/mode/2up
 */
 
@@ -53,10 +53,10 @@ public class SpecialItemHandler implements Serializable {
 		itemDescriptions.put(GameEntities.SPECIAL_ITEM_ATTIC," a bed under the window, and a cupboard on the north wall");
 		itemDescriptions.put(GameEntities.SPECIAL_ITEM_WHITE_COTTAGE," a chest sitting against a wall, and a pot simmering on the fire");
 		itemDescriptions.put(GameEntities.SPECIAL_ITEM_DANGLING_ROPE," a rope hanging from above");
-		itemDescriptions.put(GameEntities.SPECIAL_ITEM_GOBLIN_GHOST," a spectral goblin.");
-		itemDescriptions.put(GameEntities.SPECIAL_ITEM_VINE," a vine growing over the wall.");
-		itemDescriptions.put(GameEntities.SPECIAL_ITEM_APPLES," some apples hanging from the tree.");
-		itemDescriptions.put(GameEntities.SPECIAL_ITEM_APPLE," an apple hanging from a tree.");
+		itemDescriptions.put(GameEntities.SPECIAL_ITEM_GOBLIN_GHOST," a spectral goblin");
+		itemDescriptions.put(GameEntities.SPECIAL_ITEM_VINE," a vine growing over the wall");
+		itemDescriptions.put(GameEntities.SPECIAL_ITEM_APPLES," some apples hanging from the tree");
+		itemDescriptions.put(GameEntities.SPECIAL_ITEM_APPLE," an apple hanging from a tree");
 	}
 	
     /**
@@ -229,4 +229,5 @@ public class SpecialItemHandler implements Serializable {
  * 5 July 2026 - Added dangling rope special item
  * 10 July 2026 - Added goblin ghost and vine
  * 18 July 2026 - Added special item apples
+ * 26 December 2026 - Removed full stops
  */
