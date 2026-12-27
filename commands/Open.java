@@ -2,8 +2,8 @@
 Title: Mystery of Silver Mountain Open Class
 Author: Chris Oxlade & Judy Tatchell
 Translator: David Sarkies
-Version: 1.3
-Date: 7 March 2026
+Version: 1.4
+Date: 27 December 2026
 Source: https://archive.org/details/the-mystery-of-silver-mountain/mode/2up
 */
 
@@ -54,7 +54,11 @@ public class Open {
 		} else if (isOpenKitchenCupboard(player.getRoom(),command.getNounNumber())) {
 			result = openKitchenCupboard(game,player);
 		} else if (isOpenCupboard(player.getRoom(),command.getNounNumber())) {
-			result = openCupboard(game,player);
+			if(isCupboardOpen(game)) {
+				result = openCupboard(game,player);
+			} else {
+				result = cupboardOpen(game,player);
+			}
 		} else if (isOpenGates(player.getRoom(),command.getNounNumber())) {
 			result = openGates(game,player);
 		} else if (isOpenCasks(player.getRoom(),command.getNounNumber())) {
@@ -115,6 +119,15 @@ public class Open {
 		return nounNumber == GameEntities.ITEM_CUPBOARD && roomNumber == GameEntities.ROOM_CUPBOARD;
 	}
 	
+	/**
+	 * Returns true if the cupboard is open
+	 * 
+	 * @return boolean
+	 */
+	private boolean isCupboardOpen(Game game) {
+		return game.getItem(GameEntities.ITEM_BOOTS).getItemFlag() != 0;
+	}
+	
     /**
      * Executes the open cupboard action
      *
@@ -125,6 +138,18 @@ public class Open {
 	private ActionResult openCupboard(Game game,Player player) {
 		game.getItem(GameEntities.ITEM_BOOTS).setItemFlag(0);
 		game.addMessage("Ok", true, false);
+		return new ActionResult(game,player,true);
+	}
+
+    /**
+     * Executes if the cupboard is already open
+     *
+     * @param game the current game state
+     * @param player the player making the move
+     * @return an {@link ActionResult} describing the outcome
+     */
+	private ActionResult cupboardOpen(Game game,Player player) {
+		game.addMessage("The cupboard is already open", true, false);
 		return new ActionResult(game,player,true);
 	}
 
@@ -262,4 +287,5 @@ public class Open {
  * 7 March 2026 - Added open Ogban's Safe
  * 				- Completed Actions
  * 				- Added Java Docs
+ * 27 December 2026 - Made open cupboard happen only once
  */

@@ -2,8 +2,8 @@
 Title: Mystery of Silver Mountain Game Specific Constant Class
 Author: Chris Oxlade & Judy Tatchell
 Translator: David Sarkies
-Version: 1.34
-Date: 5 August 2026
+Version: 1.35
+Date: 27 December 2026
 Source: https://archive.org/details/the-mystery-of-silver-mountain/mode/2up
 
 This class is designed to hold the constants. They have been made public since they
@@ -214,6 +214,7 @@ public class GameEntities {
     public static final int FLAG_SHEILD_REVEALED = 33;
     public static final int FLAG_JUG_FULL = 34;
     public static final int FLAG_GHOST_FREE = 35;
+    public static final int FLAG_CUPBOARD_OPEN = 36;
     public static final int FLAG_SEED_PLANTED = 37;
     public static final int FLAG_VINE_CLIMBABLE = 38;
     public static final int FLAG_BOOT_WEAR_STATUS = 39;
@@ -365,7 +366,15 @@ public class GameEntities {
 	public static final String KITCHENS = "kitchens";
 	public static final String KITCHEN = "kitchen";
 	public static final String GRARG = "grarg";
-	public static final String GRARGS = "grarg";
+	public static final String GRARGS = "grargs";
+	public static final String TREE = "tree";
+	public static final String TREES = "trees";
+	public static final String REED = "reed";
+	public static final String REEDS = "reeds";
+	public static final String CASK = "cask";
+	public static final String CASKS = "casks";
+	public static final String RING = "ring";
+	public static final String RINGS = "rings";
 
 }
 
@@ -410,4 +419,6 @@ public class GameEntities {
  * 18 July 2026 - Added special items apples
  * 29 July 2026 - Added noun number for plural/singular conversion
  * 5 August 2026 - Added kitchens and grargs to multiples
+ * 27 December 2026 - Added multiples for trees, casks, reeds and rings
+ * 					  Added flag for cupboards
  */

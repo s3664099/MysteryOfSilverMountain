@@ -2,8 +2,8 @@
 Title: Mystery of Silver Mountain Command Parser
 Author: Chris Oxlade & Judy Tatchell
 Translator: David Sarkies
-Version: 1.11
-Date: 5 August 2026
+Version: 1.12
+Date: 27 December 2026
 Source: https://archive.org/details/the-mystery-of-silver-mountain/mode/2up
 */
 
@@ -239,6 +239,14 @@ public class CommandParser {
 			command = GameEntities.KITCHENS;
 		} else if (command.equals(GameEntities.GRARG)) {
 			command = GameEntities.GRARGS;
+		} else if (command.equals(GameEntities.TREE)) {
+			command = GameEntities.TREES;
+		}  else if (command.equals(GameEntities.REED)) {
+			command = GameEntities.REEDS;
+		} else if (command.equals(GameEntities.CASK)) {
+			command = GameEntities.CASKS;
+		} else if (command.equals(GameEntities.RING)) {
+			command = GameEntities.RINGS;
 		}
 		
 		return command;
@@ -259,4 +267,5 @@ public class CommandParser {
  * 30 July 2026 - Added convertor for plural to singular
  * 2 August 2026 - Increased invalid noun number by one
  * 5 August 2026 - Added extras for kitchen and grarg multiples
+ * 27 December 2026 - Added multiples for trees, casks, reeds and rings
  */
