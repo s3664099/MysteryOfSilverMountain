@@ -2,8 +2,8 @@
 Title: Mystery of Silver Mountain Command Executor Class
 Author: Chris Oxlade & Judy Tatchell
 Translator: David Sarkies
-Version: 1.30
-Date: 9 July 2026
+Version: 1.31
+Date: 27 December 2026
 Source: https://archive.org/details/the-mystery-of-silver-mountain/mode/2up
 */
 
@@ -226,7 +226,7 @@ public class CommandExecutor {
 			logger.info("Restart");
 			result = new Persistence(game,player,command).restart();
 		}
-		PostCommand updates = new PostCommand(result);
+		PostCommand updates = new PostCommand(result,command);
 		return updates.postUpdates();
 	}
 	
@@ -242,7 +242,8 @@ public class CommandExecutor {
 		return roomNumber == GameEntities.ROOM_FALLEN_OAK &&
 				game.getItem(GameEntities.FLAG_GHOST_FREE).getItemFlag() == 0 &&
 				verbNumber != GameEntities.CMD_BLOW && verbNumber != GameEntities.CMD_MAKE &&
-				verbNumber != GameEntities.CMD_RIG;
+				verbNumber != GameEntities.CMD_RIG && verbNumber != GameEntities.CMD_LOAD &&
+				verbNumber != GameEntities.CMD_SAVE && verbNumber != GameEntities.CMD_QUIT;
 	}
 	
     /**
@@ -270,7 +271,8 @@ public class CommandExecutor {
 				game.getItem(GameEntities.FLAG_WIZARD_DEAD).getItemFlag() == 0 &&
 				verbNumber != GameEntities.CMD_SHOW && verbNumber != GameEntities.CMD_HOLD &&
 				verbNumber != GameEntities.CMD_REFLECT && verbNumber != GameEntities.CMD_USE &&
-				verbNumber != GameEntities.CMD_WITH;
+				verbNumber != GameEntities.CMD_WITH && verbNumber != GameEntities.CMD_LOAD &&
+				verbNumber != GameEntities.CMD_SAVE && verbNumber != GameEntities.CMD_QUIT;
 	}
 	
     /**
@@ -345,4 +347,5 @@ public class CommandExecutor {
  * 				- Added book status counter
  * 29 June 2026 - Moved the logging for wear status and carrying amount to separate methods
  * 9 July 2026 - Fixed so can use rig with ghost goblins
+ * 27 December 2026 - Excluded more commands from the ghost goblin and wizard prevention
  */

@@ -2,8 +2,8 @@
 Title: Mystery of Silver Mountain Turn Class
 Author: Chris Oxlade & Judy Tatchell
 Translator: David Sarkies
-Version: 1.1
-Date: 28 March 2026
+Version: 1.2
+Date: 27 December 2026
 Source: https://archive.org/details/the-mystery-of-silver-mountain/mode/2up
 */
 
@@ -101,7 +101,7 @@ public class Turn {
      * @return an {@link ActionResult} describing the outcome
      */
 	private ActionResult turnHandle(Game game,Player player) {
-		game.addMessage("The gates open, the room empties.", true, false);
+		game.addMessage("The gates open, the pool empties.", true, false);
 		game.getItem(GameEntities.FLAG_SHEILD_REVEALED).setItemFlag(1);
 		return new ActionResult(game,player,true);
 	}
@@ -109,4 +109,5 @@ public class Turn {
 
 /* 27 March 2026 - Created file
  * 28 March 2026 - Added action responses
+ * 27 December 2026 - Changed room to pool
  */
