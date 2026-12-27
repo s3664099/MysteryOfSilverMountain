@@ -251,7 +251,9 @@ public class CommandParser {
 			command = GameEntities.SACKS;
 		} else if (command.equals(GameEntities.WATERWHEEL)) {
 			command = GameEntities.WHEEL;
-		}
+		} else if (command.equals(GameEntities.SEED)) {
+			command = GameEntities.SEEDS;
+		} 
 		
 		return command;
 	}

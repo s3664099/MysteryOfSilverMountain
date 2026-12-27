@@ -379,6 +379,8 @@ public class GameEntities {
 	public static final String SACKS = "sacks";
 	public static final String WATERWHEEL = "waterwheel";
 	public static final String WHEEL = "wheel";
+	public static final String SEED = "seed";
+	public static final String SEEDS = "seeds";
 
 }
 
@@ -423,6 +425,6 @@ public class GameEntities {
  * 18 July 2026 - Added special items apples
  * 29 July 2026 - Added noun number for plural/singular conversion
  * 5 August 2026 - Added kitchens and grargs to multiples
- * 27 December 2026 - Added multiples for trees, casks, reeds, rings, sacks
+ * 27 December 2026 - Added multiples for trees, casks, reeds, rings, sacks, waterwheel, seeds
  * 					  Added flag for cupboards
  */
