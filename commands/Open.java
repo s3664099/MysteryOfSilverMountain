@@ -2,8 +2,8 @@
 Title: Mystery of Silver Mountain Open Class
 Author: Chris Oxlade & Judy Tatchell
 Translator: David Sarkies
-Version: 1.4
-Date: 27 December 2026
+Version: 1.5
+Date: 28 December 2026
 Source: https://archive.org/details/the-mystery-of-silver-mountain/mode/2up
 */
 
@@ -52,7 +52,11 @@ public class Open {
 		if (isOpen(command.getNounNumber())) {
 			result = new Examine(game,player,command).executeExamine();
 		} else if (isOpenKitchenCupboard(player.getRoom(),command.getNounNumber())) {
-			result = openKitchenCupboard(game,player);
+			if (isKitchenCupboardOpen(game)) {
+				result = kitchenCupboardOpen(game,player);
+			} else {
+				result = openKitchenCupboard(game,player);
+			}
 		} else if (isOpenCupboard(player.getRoom(),command.getNounNumber())) {
 			if(isCupboardOpen(game)) {
 				result = openCupboard(game,player);
@@ -95,6 +99,15 @@ public class Open {
 		return nounNumber == GameEntities.ITEM_CUPBOARD && roomNumber == GameEntities.ROOM_KITCHEN;
 	}
 	
+	/**
+	 * Returns true if the kitchen cupboard is open
+	 * 
+	 * @return boolean
+	 */
+	private boolean isKitchenCupboardOpen(Game game) {
+		return game.getItem(GameEntities.FLAG_KITCHEN_CUPBOARD_OPEN).getItemFlag() == 0;
+	}
+	
     /**
      * Executes the open kitchen cupboard action
      *
@@ -104,7 +117,20 @@ public class Open {
      */
 	private ActionResult openKitchenCupboard(Game game,Player player) {
 		game.getItem(GameEntities.ITEM_PHIAL).setItemFlag(0);
+		game.getItem(GameEntities.FLAG_KITCHEN_CUPBOARD_OPEN).setItemFlag(1);
 		game.addMessage("Ok", true, false);
+		return new ActionResult(game,player,true);
+	}
+	
+    /**
+     * Executes if the kitchen cupboard is already open
+     *
+     * @param game the current game state
+     * @param player the player making the move
+     * @return an {@link ActionResult} describing the outcome
+     */
+	private ActionResult kitchenCupboardOpen(Game game,Player player) {
+		game.addMessage("The cupboard is already open", true, false);
 		return new ActionResult(game,player,true);
 	}
 
@@ -152,7 +178,7 @@ public class Open {
 		game.addMessage("The cupboard is already open", true, false);
 		return new ActionResult(game,player,true);
 	}
-
+	
 	/**
 	 * Returns true if the player is opening the gates
 	 * 
@@ -288,4 +314,5 @@ public class Open {
  * 				- Completed Actions
  * 				- Added Java Docs
  * 27 December 2026 - Made open cupboard happen only once
+ * 28 December 2026 - Made open kitchen cupboard happen only once
  */

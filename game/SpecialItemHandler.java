@@ -57,6 +57,8 @@ public class SpecialItemHandler implements Serializable {
 		itemDescriptions.put(GameEntities.SPECIAL_ITEM_VINE," a vine growing over the wall");
 		itemDescriptions.put(GameEntities.SPECIAL_ITEM_APPLES," some apples hanging from the tree");
 		itemDescriptions.put(GameEntities.SPECIAL_ITEM_APPLE," an apple hanging from a tree");
+		itemDescriptions.put(GameEntities.SPECIAL_ITEM_KITCHEN_CUPBOARD_CLOSED," cupboards long the wall which are closed");
+		itemDescriptions.put(GameEntities.SPECIAL_ITEM_KITCHEN_CUPBOARD_OPEN," cupboards along the wall which are open");
 	}
 	
     /**
@@ -73,9 +75,6 @@ public class SpecialItemHandler implements Serializable {
      */
 	public String getSpecialItems(int roomNumber,Item[] itemList, Location[] locationList,Game game) {
 		int specialItemType = 0;
-		
-		System.out.println("Wine Poisoned: "+game.getItem(GameEntities.FLAG_WINE_POISONED).getItemFlag());
-		System.out.println("Grarg Asleep: "+game.getItem(GameEntities.FLAG_GRARG_ASLEEP).getItemFlag());
 		
 		if (checkInBanquetHall(roomNumber)) {
 			if (checkGrargFlag(game.getItem(GameEntities.FLAG_GRARG_ASLEEP).getItemFlag())) {
@@ -117,6 +116,12 @@ public class SpecialItemHandler implements Serializable {
 			specialItemType = GameEntities.SPECIAL_ITEM_VINE;
 		} else if (checkFoundApple(roomNumber,game)) {
 			specialItemType = getApples(game);
+		} else if (checkInKitchen(roomNumber)) {
+			if(checkCupboardOpen(game.getItem(GameEntities.FLAG_KITCHEN_CUPBOARD_OPEN).getItemFlag())) {
+				specialItemType = GameEntities.SPECIAL_ITEM_KITCHEN_CUPBOARD_OPEN;
+			} else {
+				specialItemType = GameEntities.SPECIAL_ITEM_KITCHEN_CUPBOARD_CLOSED;
+			}
 		}
 		
 		String description = itemDescriptions.getOrDefault(specialItemType,"");
@@ -218,6 +223,14 @@ public class SpecialItemHandler implements Serializable {
 		}
 		return specialItemType;
 	}
+	
+	private boolean checkInKitchen(int roomNumber) {
+		return roomNumber == GameEntities.ROOM_KITCHEN;
+	}
+	
+	private boolean checkCupboardOpen(int kitchenCupboardFlag) {
+		return kitchenCupboardFlag == 1;
+	}
 }
 
 /* 3 December 2025 - Created File
@@ -234,4 +247,5 @@ public class SpecialItemHandler implements Serializable {
  * 18 July 2026 - Added special item apples
  * 26 December 2026 - Removed full stops
  * 28 December 2026 - Changed flag to Grarg Asleep
+ * 					- Added kitchen cupboard description
  */

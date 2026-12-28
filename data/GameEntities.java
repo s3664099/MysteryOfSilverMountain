@@ -2,8 +2,8 @@
 Title: Mystery of Silver Mountain Game Specific Constant Class
 Author: Chris Oxlade & Judy Tatchell
 Translator: David Sarkies
-Version: 1.35
-Date: 27 December 2026
+Version: 1.36
+Date: 28 December 2026
 Source: https://archive.org/details/the-mystery-of-silver-mountain/mode/2up
 
 This class is designed to hold the constants. They have been made public since they
@@ -235,6 +235,7 @@ public class GameEntities {
     public static final int FLAG_FORCES = 54;
     public static final int FLAG_PLAYER_SPOTTED = 55;
     public static final int FLAG_PLAYER_FAILED = 56;
+    public static final int FLAG_KITCHEN_CUPBOARD_OPEN = 57;
     public static final int FLAG_FIRST_WORD_SPOKEN = 60;
     public static final int FLAG_SECOND_WORD_SPOKEN = 61;
     public static final int FLAG_THIRD_WORD_SPOKEN = 62;
@@ -357,6 +358,8 @@ public class GameEntities {
 	public static final int SPECIAL_ITEM_VINE = 18;
 	public static final int SPECIAL_ITEM_APPLES = 19;
 	public static final int SPECIAL_ITEM_APPLE = 20;
+	public static final int SPECIAL_ITEM_KITCHEN_CUPBOARD_OPEN = 21;
+	public static final int SPECIAL_ITEM_KITCHEN_CUPBOARD_CLOSED = 22;
 	
 	// === Special Nouns ===
 	public static final String INSCRIPTIONS = "inscriptions";
@@ -427,4 +430,5 @@ public class GameEntities {
  * 5 August 2026 - Added kitchens and grargs to multiples
  * 27 December 2026 - Added multiples for trees, casks, reeds, rings, sacks, waterwheel, seeds
  * 					  Added flag for cupboards
+ * 28 December 2026 - Added kitchen cupboard flag
  */
