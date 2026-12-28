@@ -2,8 +2,8 @@
 Title: Mystery of Silver Mountain Special Item Handler Class
 Author: Chris Oxlade & Judy Tatchell
 Translator: David Sarkies
-Version: 1.10
-Date: 26 December 2026
+Version: 1.11
+Date: 28 December 2026
 Source: https://archive.org/details/the-mystery-of-silver-mountain/mode/2up
 */
 
@@ -74,8 +74,11 @@ public class SpecialItemHandler implements Serializable {
 	public String getSpecialItems(int roomNumber,Item[] itemList, Location[] locationList,Game game) {
 		int specialItemType = 0;
 		
+		System.out.println("Wine Poisoned: "+game.getItem(GameEntities.FLAG_WINE_POISONED).getItemFlag());
+		System.out.println("Grarg Asleep: "+game.getItem(GameEntities.FLAG_GRARG_ASLEEP).getItemFlag());
+		
 		if (checkInBanquetHall(roomNumber)) {
-			if (checkGrargFlag(itemList[GameEntities.ITEM_INSCRIPTION].getItemFlag())) {
+			if (checkGrargFlag(game.getItem(GameEntities.FLAG_GRARG_ASLEEP).getItemFlag())) {
 				specialItemType = GameEntities.SPECIAL_ITEM_GRARG_FEASTING;
 			} else {
 				specialItemType = GameEntities.SPECIAL_ITEM_GRARG_SLEEPING;
@@ -230,4 +233,5 @@ public class SpecialItemHandler implements Serializable {
  * 10 July 2026 - Added goblin ghost and vine
  * 18 July 2026 - Added special item apples
  * 26 December 2026 - Removed full stops
+ * 28 December 2026 - Changed flag to Grarg Asleep
  */
