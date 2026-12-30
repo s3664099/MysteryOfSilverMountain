@@ -59,6 +59,8 @@ public class SpecialItemHandler implements Serializable {
 		itemDescriptions.put(GameEntities.SPECIAL_ITEM_APPLE," an apple hanging from a tree");
 		itemDescriptions.put(GameEntities.SPECIAL_ITEM_KITCHEN_CUPBOARD_CLOSED," cupboards long the wall which are closed");
 		itemDescriptions.put(GameEntities.SPECIAL_ITEM_KITCHEN_CUPBOARD_OPEN," cupboards along the wall which are open");
+		itemDescriptions.put(GameEntities.SPECIAL_ITEM_WINE," goblet of wine on a table");
+		itemDescriptions.put(GameEntities.SPECIAL_ITEM_GRAVESTONE," a gravestone");
 	}
 	
     /**
@@ -122,6 +124,10 @@ public class SpecialItemHandler implements Serializable {
 			} else {
 				specialItemType = GameEntities.SPECIAL_ITEM_KITCHEN_CUPBOARD_CLOSED;
 			}
+		} else if (checkInMosaicHall(roomNumber)) {
+			specialItemType = GameEntities.SPECIAL_ITEM_WINE;
+		} else if (checkInGraveyard(roomNumber)) {
+			specialItemType = GameEntities.SPECIAL_ITEM_GRAVESTONE;
 		}
 		
 		String description = itemDescriptions.getOrDefault(specialItemType,"");
@@ -230,6 +236,14 @@ public class SpecialItemHandler implements Serializable {
 	
 	private boolean checkCupboardOpen(int kitchenCupboardFlag) {
 		return kitchenCupboardFlag == 1;
+	}
+	
+	private boolean checkInMosaicHall(int roomNumber) {
+		return roomNumber == GameEntities.ROOM_MOSAIC_HALL;
+	}
+	
+	private boolean checkInGraveyard(int roomNumber) {
+		return roomNumber == GameEntities.ROOM_GRAVEYARD;
 	}
 }
 

@@ -2,8 +2,8 @@
 Title: Mystery of Silver Mountain Command Parser
 Author: Chris Oxlade & Judy Tatchell
 Translator: David Sarkies
-Version: 1.12
-Date: 27 December 2026
+Version: 1.13
+Date: 30 December 2026
 Source: https://archive.org/details/the-mystery-of-silver-mountain/mode/2up
 */
 
@@ -276,4 +276,5 @@ public class CommandParser {
  * 2 August 2026 - Increased invalid noun number by one
  * 5 August 2026 - Added extras for kitchen and grarg multiples
  * 27 December 2026 - Added multiples for trees, casks, reeds and rings
+ * 30 December 2026 - Added multiples for cupboard
  */

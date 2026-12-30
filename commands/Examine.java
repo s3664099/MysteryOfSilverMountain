@@ -2,8 +2,8 @@
 Title: Mystery of Silver Mountain Examine Class
 Author: Chris Oxlade & Judy Tatchell
 Translator: David Sarkies
-Version: 1.18
-Date: 5 August 2026
+Version: 1.19
+Date: 30 December 2026
 Source: https://archive.org/details/the-mystery-of-silver-mountain/mode/2up
 
 Need to set it so that examine can work as a single command
@@ -284,7 +284,7 @@ public class Examine {
      * @return an {@link ActionResult} describing the outcome
      */
 	private ActionResult readInscription(Game game, Player player) {
-		game.addMessage("There are some letters '"+game.getMaze(1)+"'", true, false);		
+		game.addMessage("There are some letters '"+game.getMaze(1)+"'", true, false);	
 		return new ActionResult(game,player,true);
 	}
 
@@ -792,6 +792,9 @@ public class Examine {
      */
 	private ActionResult examineInscription(Game game, Player player) {
 		game.addMessage("A faded word - 'M R H S'.", true, false);
+		game.addMessage("Also is the phrase: A goblin's soul will roam", false, false);
+		game.addMessage("Until the music of the ...", false, false);
+		game.addMessage("Sings him home.", false, false);
 		return new ActionResult(game,player,true);
 	}
 	
@@ -864,4 +867,5 @@ public class Examine {
  * 18 July 2026 - Changed flag for examining trees
  * 20 July 2026 - Added count apples
  * 5 August 2026 - Added examine for when Grargs aren't asleep
+ * 30 December 2026 - Added further description to gravestone
  */

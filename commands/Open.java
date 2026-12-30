@@ -2,8 +2,8 @@
 Title: Mystery of Silver Mountain Open Class
 Author: Chris Oxlade & Judy Tatchell
 Translator: David Sarkies
-Version: 1.5
-Date: 28 December 2026
+Version: 1.6
+Date: 30 December 2026
 Source: https://archive.org/details/the-mystery-of-silver-mountain/mode/2up
 */
 
@@ -315,4 +315,5 @@ public class Open {
  * 				- Added Java Docs
  * 27 December 2026 - Made open cupboard happen only once
  * 28 December 2026 - Made open kitchen cupboard happen only once
+ * 30 December 2026 - Fixed kitchen cupboard
  */
