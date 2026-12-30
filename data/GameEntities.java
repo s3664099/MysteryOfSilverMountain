@@ -203,7 +203,7 @@ public class GameEntities {
     public static final int FLAG_PLANKS = 13;
     public static final int FLAG_JUG = 16;
     public static final int FLAG_NET = 17;
-    public static final int FLAG_IN_HALL = 20;
+    public static final int FLAG_UNIFORM = 20;
     public static final int FLAG_SAFE_OPEN = 21;
     public static final int FLAG_SEEDS = 22;
     public static final int FLAG_BREAD = 24;

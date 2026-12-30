@@ -1051,6 +1051,7 @@ public class Move {
      */
 	private ActionResult leavingBanquetHall(Game game,Player player) {
 		game.getItem(GameEntities.FLAG_GRARG_ASLEEP).setItemFlag(1);
+		game.getItem(GameEntities.FLAG_UNIFORM).setItemFlag(0);
 		return new ActionResult(game,player,false);
 	}
 
