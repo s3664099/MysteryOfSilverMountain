@@ -384,6 +384,8 @@ public class GameEntities {
 	public static final String WHEEL = "wheel";
 	public static final String SEED = "seed";
 	public static final String SEEDS = "seeds";
+	public static final String CUPBOARD = "cupboard";
+	public static final String CUPBOARDS = "cupboards";
 
 }
 

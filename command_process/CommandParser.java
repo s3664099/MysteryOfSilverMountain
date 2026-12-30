@@ -253,6 +253,8 @@ public class CommandParser {
 			command = GameEntities.WHEEL;
 		} else if (command.equals(GameEntities.SEED)) {
 			command = GameEntities.SEEDS;
+		} else if (command.equals(GameEntities.CUPBOARDS)) {
+			command = GameEntities.CUPBOARD;
 		} 
 		
 		return command;

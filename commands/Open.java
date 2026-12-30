@@ -105,7 +105,7 @@ public class Open {
 	 * @return boolean
 	 */
 	private boolean isKitchenCupboardOpen(Game game) {
-		return game.getItem(GameEntities.FLAG_KITCHEN_CUPBOARD_OPEN).getItemFlag() == 0;
+		return game.getItem(GameEntities.FLAG_KITCHEN_CUPBOARD_OPEN).getItemFlag() == 1;
 	}
 	
     /**
