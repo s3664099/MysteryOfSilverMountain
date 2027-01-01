@@ -2,8 +2,8 @@
 Title: Mystery of Silver Mountain Game Specific Constant Class
 Author: Chris Oxlade & Judy Tatchell
 Translator: David Sarkies
-Version: 1.37
-Date: 30 December 2026
+Version: 1.38
+Date: 1 January 2027
 Source: https://archive.org/details/the-mystery-of-silver-mountain/mode/2up
 
 This class is designed to hold the constants. They have been made public since they
@@ -236,6 +236,7 @@ public class GameEntities {
     public static final int FLAG_PLAYER_SPOTTED = 55;
     public static final int FLAG_PLAYER_FAILED = 56;
     public static final int FLAG_KITCHEN_CUPBOARD_OPEN = 57;
+    public static final int FLAG_OAK_DOOR_SMASHED = 58;
     public static final int FLAG_FIRST_WORD_SPOKEN = 60;
     public static final int FLAG_SECOND_WORD_SPOKEN = 61;
     public static final int FLAG_THIRD_WORD_SPOKEN = 62;
@@ -342,7 +343,7 @@ public class GameEntities {
 	public static final int SPECIAL_ITEM_GRARG_SLEEPING = 2;
 	public static final int SPECIAL_ITEM_PONY_PRESENT = 3;
 	public static final int SPECIAL_ITEM_HERMIT_PRESENT = 4;
-	public static final int SPECIAL_ITEM_DOOR_OPEN = 5;
+	public static final int SPECIAL_ITEM_OAK_DOOR = 5;
 	public static final int SPECIAL_ITEM_OGBAN_DEAD = 6;
 	public static final int SPECIAL_ITEM_OGBAN = 7;
 	public static final int SPECIAL_ITEM_TROLL = 8;
@@ -362,6 +363,7 @@ public class GameEntities {
 	public static final int SPECIAL_ITEM_KITCHEN_CUPBOARD_CLOSED = 22;
 	public static final int SPECIAL_ITEM_WINE = 23;
 	public static final int SPECIAL_ITEM_GRAVESTONE = 24;
+	public static final int SPECIAL_ITEM_OPEN_OAK_DOOR = 25;
 	
 	// === Special Nouns ===
 	public static final String INSCRIPTIONS = "inscriptions";
@@ -436,4 +438,5 @@ public class GameEntities {
  * 					  Added flag for cupboards
  * 28 December 2026 - Added kitchen cupboard flag
  * 30 December 2026 - Added multiples for cupboard
+ * 1 January 2027 - Added oak door special item
  */

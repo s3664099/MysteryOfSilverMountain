@@ -2,8 +2,8 @@
 Title: Mystery of Silver Mountain Swing Class
 Author: Chris Oxlade & Judy Tatchell
 Translator: David Sarkies
-Version: 1.3
-Date: 14 June 2026
+Version: 1.4
+Date: 1 January 2027
 Source: https://archive.org/details/the-mystery-of-silver-mountain/mode/2up
 */
 
@@ -51,7 +51,11 @@ public class Swing {
 		if (isSwingSwordInCobweb(game,player.getRoom(),command.getNounNumber())) {
 			result = swingSwordInCobweb(game,player);
 		} else if (isSwingAxeInCorridor(game, player.getRoom(),command.getNounNumber())) {
-			result = swingAxeInCorridor(game,player);
+			if(isOakDoorSmashed(game)) {
+				result = doorAlreadySmashed(game,player);
+			} else {
+				result = swingAxeInCorridor(game,player);
+			}
 		} else if (isSwingAxeInWellBottom(game, player.getRoom(), command.getNounNumber())) {
 			result = swingAxeInWellBottom(game,player);
 		} else if (isSwingSwordOrAxe(game, command.getNounNumber())) {
@@ -97,6 +101,16 @@ public class Swing {
 	private boolean isSwingAxeInCorridor(Game game,int roomNumber, int nounNumber) {
 		return nounNumber == GameEntities.ITEM_AXE && roomNumber == GameEntities.ROOM_CORRIDOR;
 	}
+	
+	/**
+	 * Returns true if the oak door has already been smashed
+	 * 
+     * @param game the current game state
+	 * @return boolean
+	 */
+	private boolean isOakDoorSmashed(Game game) {
+		return game.getItem(GameEntities.FLAG_OAK_DOOR_SMASHED).getItemFlag() == 1;
+	}
 
     /**
      * Executes a response if the player swings the axe in the corridor
@@ -109,6 +123,19 @@ public class Swing {
 		game.addMessage("The door broke", true, false);
 		game.getRoom(GameEntities.ROOM_CORRIDOR).openExit(GameEntities.SOUTH);
 		game.getRoom(GameEntities.ROOM_DUNGEONS).openExit(GameEntities.NORTH);
+		game.getItem(GameEntities.FLAG_OAK_DOOR_SMASHED).setItemFlag(1);
+		return new ActionResult(game,player,true);
+	}
+	
+    /**
+     * Executes a response if the door has already been smashed
+     *
+     * @param game the current game state
+     * @param player the player making the move
+     * @return an {@link ActionResult} describing the outcome
+     */
+	private ActionResult doorAlreadySmashed(Game game, Player player) {
+		game.addMessage("Swoosh!!", true, false);
 		return new ActionResult(game,player,true);
 	}
 	
@@ -166,4 +193,5 @@ public class Swing {
  * 18 March 2026 - Completed adding response to actions
  * 				 - Added javadocs
  * 14 June 2026 - Removed carrying check
+ * 1 January 2027 - Added flag so can only smash door once
  */

@@ -2,8 +2,8 @@
 Title: Mystery of Silver Mountain Special Item Handler Class
 Author: Chris Oxlade & Judy Tatchell
 Translator: David Sarkies
-Version: 1.11
-Date: 28 December 2026
+Version: 1.12
+Date: 1 January 2027
 Source: https://archive.org/details/the-mystery-of-silver-mountain/mode/2up
 */
 
@@ -41,7 +41,7 @@ public class SpecialItemHandler implements Serializable {
 		itemDescriptions.put(GameEntities.SPECIAL_ITEM_GRARG_SLEEPING,"a sleeing grarg");
 		itemDescriptions.put(GameEntities.SPECIAL_ITEM_PONY_PRESENT," a pony");
 		itemDescriptions.put(GameEntities.SPECIAL_ITEM_HERMIT_PRESENT," a hermit");
-		itemDescriptions.put(GameEntities.SPECIAL_ITEM_DOOR_OPEN," an open oak door");
+		itemDescriptions.put(GameEntities.SPECIAL_ITEM_OAK_DOOR," an oak door");
 		itemDescriptions.put(GameEntities.SPECIAL_ITEM_OGBAN_DEAD," a dead Ogban");
 		itemDescriptions.put(GameEntities.SPECIAL_ITEM_OGBAN," Lord Ogban");
 		itemDescriptions.put(GameEntities.SPECIAL_ITEM_TROLL," a nasty troll lurking under the bridge");
@@ -61,6 +61,7 @@ public class SpecialItemHandler implements Serializable {
 		itemDescriptions.put(GameEntities.SPECIAL_ITEM_KITCHEN_CUPBOARD_OPEN," cupboards along the wall which are open");
 		itemDescriptions.put(GameEntities.SPECIAL_ITEM_WINE," goblet of wine on a table");
 		itemDescriptions.put(GameEntities.SPECIAL_ITEM_GRAVESTONE," a gravestone");
+		itemDescriptions.put(GameEntities.SPECIAL_ITEM_OPEN_OAK_DOOR," a smashed oak door");
 	}
 	
     /**
@@ -88,8 +89,12 @@ public class SpecialItemHandler implements Serializable {
 			specialItemType = GameEntities.SPECIAL_ITEM_PONY_PRESENT;
 		} else if (checkHermitPresent(roomNumber)) {
 			specialItemType = GameEntities.SPECIAL_ITEM_HERMIT_PRESENT;
-		} else if (checkDoorOpen(roomNumber,locationList[GameEntities.ROOM_CORRIDOR].getExits())) {
-			specialItemType = GameEntities.SPECIAL_ITEM_DOOR_OPEN;
+		} else if (checkInCorridor(roomNumber)) {
+			if (checkDoorSmashed(game)) {
+				specialItemType = GameEntities.SPECIAL_ITEM_OPEN_OAK_DOOR;
+			} else {
+				specialItemType = GameEntities.SPECIAL_ITEM_OAK_DOOR;
+			}
 		} else if (checkOgbanDead(roomNumber,itemList[GameEntities.FLAG_OBGAN].getItemFlag())) {
 			specialItemType = GameEntities.SPECIAL_ITEM_OGBAN_DEAD;
 		} else if (checkOgbanAlive(roomNumber,itemList[GameEntities.FLAG_OBGAN].getItemFlag())) {
@@ -151,9 +156,12 @@ public class SpecialItemHandler implements Serializable {
 		return roomNumber == GameEntities.ROOM_VALLEY;
 	}
 	
-	private boolean checkDoorOpen(int roomNumber, boolean[] exits) {
-		return roomNumber == GameEntities.ROOM_CORRIDOR &&
-				exits[GameEntities.NORTH-1];
+	private boolean checkInCorridor(int roomNumber) {
+		return roomNumber == GameEntities.ROOM_CORRIDOR;
+	}
+	
+	private boolean checkDoorSmashed(Game game) {
+		return game.getItem(GameEntities.FLAG_OAK_DOOR_SMASHED).getItemFlag() == 1;
 	}
 	
 	private boolean checkOgbanDead(int roomNumber, int ogbanFlag) {
@@ -262,4 +270,5 @@ public class SpecialItemHandler implements Serializable {
  * 26 December 2026 - Removed full stops
  * 28 December 2026 - Changed flag to Grarg Asleep
  * 					- Added kitchen cupboard description
+ * 1 January 2027 - Added flag to display oak door state
  */
