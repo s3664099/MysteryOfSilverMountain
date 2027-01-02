@@ -2,8 +2,8 @@
 Title: Mystery of Silver Mountain Break Class
 Author: Chris Oxlade & Judy Tatchell
 Translator: David Sarkies
-Version: 1.0
-Date: 7 May 2026
+Version: 1.1
+Date: 2 Janaury 2027
 Source: https://archive.org/details/the-mystery-of-silver-mountain/mode/2up
 */
 
@@ -48,9 +48,13 @@ public class Break {
 		game.addMessage("You are not strong enough.", true, false);
 		ActionResult result = new ActionResult(game,player,true);
 			
-			if (isBreakDoor(player.getRoom(),command.getNounNumber())) {
+		if (isBreakDoor(player.getRoom(),command.getNounNumber())) {
+			if (isOakDoorSmashed(game)) {
+				result = breakDoorBroken(game,player);
+			} else {
 				result = breakDoor(game,player);
 			}
+		}
 		
 		return result;
 	}
@@ -67,6 +71,16 @@ public class Break {
 				nounNumber == GameEntities.ITEM_DOOR;
 	}
 	
+	/**
+	 * Returns true if the oak door has already been smashed
+	 * 
+     * @param game the current game state
+	 * @return boolean
+	 */
+	private boolean isOakDoorSmashed(Game game) {
+		return game.getItem(GameEntities.FLAG_OAK_DOOR_SMASHED).getItemFlag() == 1;
+	}
+	
     /**
      * Executes a response if the player is attempting to break the door in the corridor
      *
@@ -78,7 +92,21 @@ public class Break {
 		game.addMessage("How?", true, false);
 		return new ActionResult(game,player,true);
 	}
+	
+    /**
+     * Executes a response if the player is attempting to break the door in the corridor
+     * and it is also broken
+     *
+     * @param game the current game state
+     * @param player the player making the move
+     * @return an {@link ActionResult} describing the outcome
+     */
+	private ActionResult breakDoorBroken(Game game, Player player) {
+		game.addMessage("It is already broken?", true, false);
+		return new ActionResult(game,player,true);
+	}
 }
 
 /* 7 May 2026 - Created File
+ * 2 January 2027 - Added response if door already broken
  */
