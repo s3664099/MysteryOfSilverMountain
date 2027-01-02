@@ -2,8 +2,8 @@
 Title: Mystery of Silver Mountain Light Class
 Author: Chris Oxlade & Judy Tatchell
 Translator: David Sarkies
-Version: 1.1
-Date: 26 December 2026
+Version: 1.2
+Date: 2 January 2027
 Source: https://archive.org/details/the-mystery-of-silver-mountain/mode/2up
 */
 
@@ -57,7 +57,11 @@ public class Light {
 				result = lightMatches(game,player);
 			}
 		} else if (isLightLampWithMatches(game,command.getNounNumber())) {
-			result = lightLampWithMatches(game,player);
+			if (isLampLit(game)) {
+				result = lightAlreadyLit(game,player);
+			} else {
+				result = lightLampWithMatches(game,player);
+			}
 		} else if (isLightStableDoor(game,command.getNounNumber(),player.getRoom())) {
 			result = lightStableDoor(game,player);
 		} else if (isLightWithoutMatches(game,command.getNounNumber(),player.getRoom())) {
@@ -128,6 +132,17 @@ public class Light {
 				nounNumber == GameEntities.ITEM_LAMP;
 	}
 	
+	/**
+	 * Returns true if the lamp is lit
+	 * 
+     * @param game the current game state
+ 	 * @param nounNumber the value of the noun entered
+	 * @return boolean
+	 */
+	private boolean isLampLit(Game game) {
+		return game.getItem(GameEntities.FLAG_IS_DARK).getItemFlag() == 1;
+	}
+	
     /**
      * Executes the lighting lamp with matches action
      *
@@ -138,6 +153,18 @@ public class Light {
 	private ActionResult lightLampWithMatches(Game game,Player player) {
 		game.addMessage("A bright light.", true, false);
 		game.getItem(GameEntities.FLAG_IS_DARK).setItemFlag(1);
+		return new ActionResult(game,player,true);
+	}
+	
+    /**
+     * Executes if lamp already lit
+     *
+     * @param game the current game state
+     * @param player the player making the move
+     * @return an {@link ActionResult} describing the outcome
+     */
+	private ActionResult lightAlreadyLit(Game game,Player player) {
+		game.addMessage("The lamp is already lit.", true, false);
 		return new ActionResult(game,player,true);
 	}
 	
@@ -220,4 +247,5 @@ public class Light {
 
 /* 9 March 2026 - Created File
  * 26 December 2026 - Fixed light door
+ * 2 January 2027 - Added response if lamp already lit
  */

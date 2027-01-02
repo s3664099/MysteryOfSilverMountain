@@ -102,7 +102,7 @@ public class Break {
      * @return an {@link ActionResult} describing the outcome
      */
 	private ActionResult breakDoorBroken(Game game, Player player) {
-		game.addMessage("It is already broken?", true, false);
+		game.addMessage("It is already broken!", true, false);
 		return new ActionResult(game,player,true);
 	}
 }
