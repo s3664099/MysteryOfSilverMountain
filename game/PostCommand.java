@@ -2,8 +2,8 @@
 Title: Mystery of Silver Mountain Post Command Functions
 Author: Chris Oxlade & Judy Tatchell
 Translator: David Sarkies
-Version: 1.10
-Date: 29 July 2026
+Version: 1.11
+Date: 2 January 2027
 Source: https://archive.org/details/the-mystery-of-silver-mountain/mode/2up
 */
 
@@ -113,7 +113,9 @@ public class PostCommand {
 	 */
 	private boolean isItDark(Game game, int roomNumber) {
 		return ((roomNumber == GameEntities.ROOM_CASKS || roomNumber == GameEntities.ROOM_WINE_CELLAR) &&
-				game.getItem(GameEntities.FLAG_IS_DARK).getItemFlag() == 0);
+				(game.getItem(GameEntities.FLAG_IS_DARK).getItemFlag() == 0 ||
+				(game.getItem(GameEntities.ITEM_LAMP).getItemLocation() != GameEntities.CARRYING &&
+				game.getItem(GameEntities.ITEM_LAMP).getItemLocation() != roomNumber)));
 	}
 	
 	/**
@@ -276,4 +278,5 @@ public class PostCommand {
  * 1 June 2026 - Win and lose game messages work
  * 13 July 2026 - Updated so can exit from first maze room
  * 29 JUly 2026 - Add set maze so doesn't alway activate entered tunnels and change move direction
+ * 2 January 2027 - Fixed dark area so dark when don't have lamp
  */

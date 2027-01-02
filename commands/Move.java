@@ -2,8 +2,8 @@
 Title: Mystery of Silver Mountain Move Command
 Author: Chris Oxlade & Judy Tatchell
 Translator: David Sarkies
-Version: 1.9
-Date: 28 December 2026
+Version: 1.10
+Date: 2 January 2027
 Source: https://archive.org/details/the-mystery-of-silver-mountain/mode/2up
 */
 
@@ -839,7 +839,9 @@ public class Move {
 	 */
 	private boolean isItDark(Game game, int roomNumber) {
 		return ((roomNumber == GameEntities.ROOM_CASKS || roomNumber == GameEntities.ROOM_WINE_CELLAR) &&
-				game.getItem(GameEntities.FLAG_IS_DARK).getItemFlag() == 0);
+				(game.getItem(GameEntities.FLAG_IS_DARK).getItemFlag() == 0 ||
+				(game.getItem(GameEntities.ITEM_LAMP).getItemLocation() != GameEntities.CARRYING &&
+				game.getItem(GameEntities.ITEM_LAMP).getItemLocation() != roomNumber)));
 	}
 	
     /**
@@ -1162,4 +1164,5 @@ public class Move {
  * 3 August 2026 - Fixed problem where Grargs don't prevent you from leaving the banqueting hall
  * 26 December 2026 - Fixed maze so last 8 characters are taken to enable player to escape
  * 28 December 2026 - Removed Flag in Hall
+ * 2 January 2027 - Added movement in dark without lamp
  */

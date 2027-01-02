@@ -35,20 +35,20 @@
 
 
 
-
+- Add clue to giving broach to Hermit
 Can't enter the passage to escape
-Add feed bread for the rats
-Not responding correctly if kitchen cupboard open
+
+
 
 
 
 should only open casks once
 Examine casks should reveal something (if not open)
 
-Examine grargs in dining room
-Should display wine - look at book
+
+
 Should only burn door once
-Swing Axe only once (well bottom and oak door)
+
 Random number for rings not displaying when giving broach to hermit
 
 add javadocs to special items/exits
@@ -67,7 +67,7 @@ SEEENNNS
 
 
 
-- Add clue to giving broach to Hermit
+
 
 
 
@@ -78,12 +78,12 @@ SEEENNNS
 
 					  					  
 
-Change some of the standard responses
 
 
 
-Break 
-	- Break Door
+
+
+
 
 
 
@@ -102,7 +102,7 @@ Give
 
 
 
-Feed - Rat, Boar, Pony, Hound
+Feed - Boar
 Examine - Standard Response
 
 	- read books
